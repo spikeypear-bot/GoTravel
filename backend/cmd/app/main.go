@@ -13,8 +13,16 @@ func main(){
 } 
 
 func helloHandler(w http.ResponseWriter,r *http.Request){ 
-	fmt.Fprintln(w,"Hello World!")
+	fmt.Fprintln(w,"Checklist for Chezanne Pham and Teoh Hao Ming")
 }
 
+func addToListHandler(w http.ResponseWriter,r *http.Request){
+	
+}
+
+func removeFromListHandler(w http.ResponseWriter,r *http.Request){
+
+
+}
 
 

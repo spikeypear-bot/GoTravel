@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Checklist</title>
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; }
+    input[type=text] { flex: 1; padding: 8px; font-size: 1rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
+    li:has(:checked) span { text-decoration: line-through; opacity: .5; }
+    button { padding: 8px 12px; font-size: 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Our Checklist</h1>
+  <form hx-post="/api/items" hx-target="#items" hx-on::after-request="if(event.detail.successful) this.reset()">
+    <input type="text" name="text" placeholder="Add something…" maxlength="200" required aria-label="New item">
+    <button>Add</button>
+  </form>
+  <!-- Refetch every 10s so you see each other's changes -->
+  <ul id="items" hx-get="/api/items" hx-trigger="load, every 10s"></ul>
+</body>
+</html>
